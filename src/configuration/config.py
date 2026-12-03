@@ -37,8 +37,14 @@ class BaseConfig:
                                  default=Path(__file__).parents[
                                              2].__str__() + "/assets/saved_models/"),
 
-        self.parser.add_argument("--language_model_path", type=str,
-                                 default="/home/LanguageModels/t5_en_large")
+        # Hugging Face model id or a local directory
+        self.parser.add_argument("--language_model_path", type=str, default="t5-large")
+        # The paper's exact SBERT checkpoint is not recorded; any sentence-transformers model works.
+        self.parser.add_argument("--sentence_transformers_path", type=str,
+                                 default="sentence-transformers/all-mpnet-base-v2")
+        self.parser.add_argument("--sbert_output_file_path", type=str,
+                                 default=Path(__file__).parents[2].__str__()
+                                         + "/data/Processed/sbert_user_embeddings.pkl")
 
         self.parser.add_argument("--irony_output_file_path", type=str,
                                  default=Path(__file__).parents[2].__str__()
