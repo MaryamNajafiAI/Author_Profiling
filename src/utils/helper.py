@@ -14,7 +14,7 @@ import torch
 from math import sqrt
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import StratifiedKFold
-import xml.etree.cElementTree as ET
+import xml.etree.ElementTree as ET
 from torch.utils.data import DataLoader
 
 

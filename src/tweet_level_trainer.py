@@ -12,6 +12,7 @@ import os
 import logging
 import numpy as np
 import pytorch_lightning as pl
+import torch
 from pytorch_lightning.loggers import CSVLogger
 from transformers import T5Tokenizer
 from pytorch_lightning.callbacks import ModelCheckpoint
@@ -61,6 +62,7 @@ if __name__ == "__main__":
     # ---------------------------------- Indexer ---------------------------------
     TARGET_INDEXER = Indexer(vocabs=list(TRAIN_DATA.targets))
     TARGET_INDEXER.build_vocab2idx()
+    os.makedirs(CONFIG.assets_dir, exist_ok=True)
     TARGET_INDEXER.save(path=CONFIG.assets_dir)
 
     TRAIN_TARGETS_CONVENTIONAL = [[target] for target in list(TRAIN_DATA.targets)]
@@ -101,7 +103,7 @@ if __name__ == "__main__":
     EARLY_STOPPING_CALLBACK = EarlyStopping(monitor="val_loss", patience=5)
 
     # Instantiate the Model Trainer
-    TRAINER = pl.Trainer(max_epochs=CONFIG.n_epochs, gpus=[1],
+    TRAINER = pl.Trainer(max_epochs=CONFIG.n_epochs, gpus=1 if torch.cuda.is_available() else None,
                          callbacks=[CHECKPOINT_CALLBACK, EARLY_STOPPING_CALLBACK],
                          progress_bar_refresh_rate=60, logger=LOGGER)
 
