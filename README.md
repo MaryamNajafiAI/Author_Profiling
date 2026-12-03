@@ -81,4 +81,4 @@ are trained separately; the user-level steps read their checkpoints from `assets
 
 ## License
 
-MIT. Team MarSan: [Ehsan Tavan](https://github.com/Ehsan-Tavan), [Maryam Najafi](https://github.com/MaryNJ1995) and Reza Moradi.
+MIT. Team MarSan: [Ehsan Tavan](https://github.com/Ehsan-Tavan), [Maryam Najafi](https://github.com/MaryamNajafiAI) and Reza Moradi.
