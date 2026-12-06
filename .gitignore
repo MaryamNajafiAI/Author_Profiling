@@ -129,3 +129,6 @@ dmypy.json
 .pyre/
 
 .idea/
+# PAN data is not redistributed (see README > Data); only the user splits are kept
+data/*
+!data/splits/

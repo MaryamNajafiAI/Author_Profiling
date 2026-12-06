@@ -41,10 +41,20 @@ flowchart LR
 
 ## Data
 
-`data/Raw/en` holds the IROSTEREO English training set (420 users, 200 tweets each, with
-`truth.txt`), and `data/Raw/pan22-author-profiling-test-2022-04-22` the official test set (180 users).
-`data/Processed/` holds the user-level split used for development (336 / 42 / 42 users) and its
-tweet-level version. The data belongs to the PAN organisers, and their terms apply.
+The tweets are not part of this repository: the data belongs to the PAN organisers and is shared under
+their terms. Request the IROSTEREO dataset from the
+[PAN @ CLEF 2022 author profiling task](https://pan.webis.de/clef22/pan22-web/author-profiling.html)
+and place it as follows:
+
+```
+data/Raw/en/                                      # English training set: one XML file per user, plus truth.txt (420 users, 200 tweets each)
+data/Raw/pan22-author-profiling-test-2022-04-22/  # official test set (180 users)
+```
+
+[`data/splits/`](data/splits) lists the users of the development split used in the paper (336 / 42 / 42
+users). [`src/data_prepration/make_splits.py`](src/data_prepration/make_splits.py) rebuilds
+`data/Processed/` from it: one `[tweets, label]` pair per user (`<split>_data.pkl`) and one row per
+tweet (`<split>_tweet_level.csv`), the same files the experiments used.
 
 ## Setup and pipeline
 
@@ -53,6 +63,7 @@ python3.8 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 cd src                          # some default paths are relative to src/
+python data_prepration/make_splits.py   # 0. build data/Processed from data/Raw/en and data/splits
 python tweet_level_trainer.py   # 1. fine-tune the T5 irony classifier
 python user_level_trainer.py    # 2. build user features and train gradient boosting
 python inferencer.py            # 3. one PAN XML file per test user
